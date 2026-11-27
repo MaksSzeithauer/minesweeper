@@ -25,17 +25,35 @@ function neighbors(index) {
   return result;
 }
 
-let ROWS = 16;
-let COLUMNS = 30;
-let TILES = ROWS*COLUMNS;
-let BOMBS = 99;
+const LEVELS = {
+  easy:   { rows: 9,  cols: 9,  bombs: 10 },
+  medium: { rows: 16, cols: 16, bombs: 40 },
+  hard:   { rows: 16, cols: 30, bombs: 99 }
+};
+
+let ROWS, COLUMNS, TILES, BOMBS;
 
 const boardEl = document.getElementById("board");
 const bombCounterEl = document.getElementById("bombCounter");
 const timerEl = document.getElementById("timer");
 const restartEl = document.getElementById("restart");
+const levelButtons = document.querySelectorAll(".level");
 
-boardEl.style.gridTemplateColumns = `repeat(${COLUMNS}, var(--tile-size))`;
+function setLevel(name) {
+  const level = LEVELS[name];
+  ROWS = level.rows;
+  COLUMNS = level.cols;
+  BOMBS = level.bombs;
+  TILES = ROWS * COLUMNS;
+
+  boardEl.style.gridTemplateColumns = `repeat(${COLUMNS}, var(--tile-size))`;
+
+  for (const button of levelButtons) {
+    button.classList.toggle("active", button.dataset.level === name);
+  }
+
+  newGame();
+}
 
 // stan gry (ustawiany w newGame)
 let board, bombs, tiles, revealed, flagged;
@@ -247,7 +265,15 @@ function checkWin() {
 }
 
 restartEl.addEventListener("click", newGame);
-newGame();
+
+for (const button of levelButtons) {
+  button.addEventListener("click", function () {
+    setLevel(button.dataset.level);
+  });
+}
+
+setLevel("easy");
+
 
 // function getRndInteger(min, max) {
 //   return Math.floor(Math.random() * (max - min) ) + min;
@@ -276,58 +302,121 @@ newGame();
 //   return result;
 // }
 
+// // let ROWS = 16;
+// // let COLUMNS = 30;
+// // let TILES = ROWS*COLUMNS;
+// // let BOMBS = 99;
+
+// // const boardEl = document.getElementById("board");
+// // const bombCounterEl = document.getElementById("bombCounter");
+// // const timerEl = document.getElementById("timer");
+// // const restartEl = document.getElementById("restart");
+
+// // boardEl.style.gridTemplateColumns = `repeat(${COLUMNS}, var(--tile-size))`;
+
 // let ROWS = 9;
 // let COLUMNS = 9;
 // let TILES = ROWS*COLUMNS;
 // let BOMBS = 10;
 
-// const board = new Array(TILES).fill(0);
-// const bombs = [];
-// while(bombs.length<BOMBS){
-//   let position = getRndInteger(0,TILES);
-//   if (!bombs.includes(position)){
-//     bombs.push(position);
-//   } 
-// }
-
-// for (let bomb of bombs){
-//   board[bomb] = 9;
-// }
-
-// for (const bomb of bombs) {
-//   for (const n of neighbors(bomb)) {
-//     if (board[n] != 9) {
-//       board[n] += 1;
-//     }
-//   }
-// }
-
 // const boardEl = document.getElementById("board");
+// const bombCounterEl = document.getElementById("bombCounter");
+// const timerEl = document.getElementById("timer");
+// const restartEl = document.getElementById("restart");
+
 // boardEl.style.gridTemplateColumns = `repeat(${COLUMNS}, var(--tile-size))`;
 
-// const tiles = [];
-// const revealed = new Array(TILES).fill(false);
-// const flagged = new Array(TILES).fill(false);
-// let revealedCount = 0;
-// let gameOver = false;
 
-// for (let i = 0; i < TILES; i++) {
-//   const tile = document.createElement("div");
-//   tile.classList.add("tile");
 
-//   tile.addEventListener("click", function () {
-//     reveal(i);
-//   });
 
-//   tile.addEventListener("contextmenu", function (event) {
-//     event.preventDefault();
-//     toggleFlag(i);
-//   });
+// // stan gry (ustawiany w newGame)
+// let board, bombs, tiles, revealed, flagged;
+// let revealedCount, flaggedCount, gameOver;
+// let seconds = 0;
+// let timerId = null;
 
-//   boardEl.appendChild(tile);
-//   tiles.push(tile);
+// // 3 cyfry jak w oryginale: 007, 042, a dla ujemnych np. -03
+// function formatCounter(n) {
+//   if (n < 0) {
+//     return "-" + String(Math.min(-n, 99)).padStart(2, "0");
+//   }
+//   return String(Math.min(n, 999)).padStart(3, "0");
 // }
 
+// function updateBombCounter() {
+//   bombCounterEl.textContent = formatCounter(BOMBS - flaggedCount);
+// }
+
+// function updateTimer() {
+//   timerEl.textContent = formatCounter(seconds);
+// }
+
+// function startTimer() {
+//   if (timerId !== null) return;
+//   timerId = setInterval(function () {
+//     seconds++;
+//     updateTimer();
+//   }, 1000);
+// }
+
+// function stopTimer() {
+//   clearInterval(timerId);
+//   timerId = null;
+// }
+
+// function newGame() {
+//   stopTimer();
+//   seconds = 0;
+//   updateTimer();
+//   restartEl.className = "smile";
+
+//   gameOver = false;
+//   revealedCount = 0;
+//   flaggedCount = 0;
+//   revealed = new Array(TILES).fill(false);
+//   flagged = new Array(TILES).fill(false);
+
+//   board = new Array(TILES).fill(0);
+//   bombs = [];
+//   while (bombs.length < BOMBS) {
+//     const position = getRndInteger(0, TILES);
+//     if (!bombs.includes(position)) {
+//       bombs.push(position);
+//     }
+//   }
+
+//   for (const bomb of bombs) {
+//     board[bomb] = 9;
+//   }
+//   for (const bomb of bombs) {
+//     for (const n of neighbors(bomb)) {
+//       if (board[n] != 9) {
+//         board[n] += 1;
+//       }
+//     }
+//   }
+
+//   boardEl.innerHTML = "";
+//   tiles = [];
+//   for (let i = 0; i < TILES; i++) {
+//     const tile = document.createElement("div");
+//     tile.classList.add("tile");
+
+//     tile.addEventListener("click", function () {
+//       reveal(i);
+//     });
+
+//     tile.addEventListener("contextmenu", function (event) {
+//       event.preventDefault();
+//       toggleFlag(i);
+//     });
+
+//     boardEl.appendChild(tile);
+//     tiles.push(tile);
+//   }
+
+//   updateBombCounter();
+// }
 
 // function showTile(i) {
 //   revealed[i] = true;
@@ -370,6 +459,8 @@ newGame();
 
 // function lose() {
 //   gameOver = true;
+//   stopTimer();
+//   restartEl.className = "dead";
 //   revealAllBombs();
 //   setTimeout(function () {
 //     alert("Przegrałeś!");
@@ -383,6 +474,8 @@ newGame();
 //     chord(i);
 //     return;
 //   }
+
+//   startTimer();
 
 //   if (revealTile(i)) {
 //     lose();
@@ -423,7 +516,9 @@ newGame();
 //   if (gameOver || revealed[i]) return;
 
 //   flagged[i] = !flagged[i];
+//   flaggedCount += flagged[i] ? 1 : -1;
 //   tiles[i].classList.toggle("flag", flagged[i]);
+//   updateBombCounter();
 // }
 
 // function revealAllBombs() {
@@ -435,8 +530,13 @@ newGame();
 // function checkWin() {   
 //   if (revealedCount === TILES - BOMBS) {
 //     gameOver = true;
+//     stopTimer();
+//     restartEl.className = "win";
 //     setTimeout(function () {
-//       alert("Wygrałeś!");
+//       alert("Wygrałeś! Czas: " + seconds + " s");
 //     }, 50);
 //   }
 // }
+
+// restartEl.addEventListener("click", newGame);
+// newGame();
