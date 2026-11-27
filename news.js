@@ -83,7 +83,6 @@ async function loadNews() {
     return;
   }
 
-  // lewa kolumna: losowa wiadomość (a gdyby jej nie było, artykuł dnia)
   const stories = (feed.news || []).filter((n) => n.story && n.links?.length);
   if (stories.length > 0) {
     const item = randomItem(stories);
@@ -96,7 +95,6 @@ async function loadNews() {
     );
   }
 
-  // prawa kolumna: losowe wydarzenie "tego dnia w historii"
   const events = (feed.onthisday || []).filter((e) => e.text && e.pages?.length);
   if (events.length > 0) {
     const event = randomItem(events);

@@ -71,3 +71,76 @@ h1 {
 
 .tile.flag { background-image: url("images\\flaga.png"); }
 .tile.mine { background-image: url("images\\bomba.png"); }
+
+#layout {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.news-column {
+  width: 240px;
+}
+
+.paper-article {
+  border-top: 3px double #5d5a50;
+  padding-top: 8px;
+  color: #2b2a26;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.paper-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5d5a50;
+}
+
+.paper-article h2 {
+  margin: 4px 0 8px;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.paper-article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  filter: grayscale(1) contrast(1.1);
+}
+
+.paper-article a {
+  color: #2b2a26;
+  font-weight: bold;
+}
+
+@media (max-width: 1250px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 70px 0 24px;
+  }
+
+  #layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    justify-items: center;
+  }
+
+  #board {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  #news-left {
+    justify-self: start;
+  }
+
+  #news-right {
+    justify-self: end;
+  }
+}
