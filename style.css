@@ -69,8 +69,8 @@ h1 {
   background-color: #eae7dd;
 }
 
-.tile.flag { background-image: url("images\\flaga.png"); }
-.tile.mine { background-image: url("images\\bomba.png"); }
+.tile.flag { background-image: url("images/flaga.png"); }
+.tile.mine { background-image: url("images/bomba.png"); }
 
 #layout {
   display: flex;
@@ -115,7 +115,50 @@ h1 {
   color: #2b2a26;
   font-weight: bold;
 }
+#game {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
+#status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background: #efede6;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px #5d5a50;
+}
+
+.display {
+  min-width: 72px;
+  padding: 4px 8px;
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  color: #2b2a26;
+  background: #F5F2E8;
+  border: 2px inset #5d5a50;
+  font-variant-numeric: tabular-nums;
+}
+
+#restart {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px outset #5d5a50;
+  background-color: #efede6;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  cursor: pointer;
+}
+
+#restart[data-state="playing"] { background-image: url("images/zarowka.png"); }
+#restart[data-state="lost"]    { background-image: url("images/pzarowka.png"); }
+#restart[data-state="won"]     { background-image: url("images/szarowka.png"); }
+  
 @media (max-width: 1250px) {
   body {
     height: auto;
@@ -131,7 +174,7 @@ h1 {
     justify-items: center;
   }
 
-  #board {
+  #game { 
     grid-column: 1 / -1;
     grid-row: 1;
   }

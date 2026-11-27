@@ -12,9 +12,16 @@
     <h1>Minesweeper</h1>
     <div id="layout">
     <aside id="news-left" class="news-column"></aside>
-    <div id="board"></div>
-    <aside id="news-right" class="news-column"></aside>
+    <div id="game">
+        <div id="status">
+            <div id="bomb-counter" class="display">99</div>
+            <button id="restart" type="button" data-state="playing" aria-label="Restart game"></button>
+            <div id="timer" class="display">00:00</div>
+        </div>
+        <div id="board"></div>
     </div>
+    <aside id="news-right" class="news-column"></aside>
+</div>
     <script src="script.js"></script>
     <script src="news.js"></script>
 </body>
