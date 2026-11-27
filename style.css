@@ -1,5 +1,5 @@
 :root {
-  --tile-size: 30px;
+  --tile-size: 40px;
 }
 
 body {
@@ -22,7 +22,6 @@ h1 {
   color : black;
 }
 
-/* ramka wokół panelu i planszy (wcześniej padding i cień były na #board) */
 #game {
   display: flex;
   flex-direction: column;
@@ -55,6 +54,10 @@ h1 {
   user-select: none;
 }
 
+#timer {
+  min-width: 5ch;
+}
+
 #restart {
   box-sizing: border-box;
   width: 38px;
@@ -73,17 +76,9 @@ h1 {
   background-color: #cfcec8;
 }
 
-#restart.smile {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b2a26' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23F5F2E8'/%3E%3Ccircle cx='8.5' cy='10' r='1' fill='%232b2a26'/%3E%3Ccircle cx='15.5' cy='10' r='1' fill='%232b2a26'/%3E%3Cpath d='M7.5 14.5Q12 19 16.5 14.5'/%3E%3C/svg%3E");
-}
-
-#restart.dead {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b2a26' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23F5F2E8'/%3E%3Cpath d='M7 8l3 3M10 8l-3 3M14 8l3 3M17 8l-3 3'/%3E%3Cpath d='M8 17Q12 13.5 16 17'/%3E%3C/svg%3E");
-}
-
-#restart.win {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b2a26' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23F5F2E8'/%3E%3Crect x='5' y='8.5' width='5.5' height='3.5' rx='1' fill='%232b2a26'/%3E%3Crect x='13.5' y='8.5' width='5.5' height='3.5' rx='1' fill='%232b2a26'/%3E%3Cpath d='M10.5 9.5h3'/%3E%3Cpath d='M7.5 14.5Q12 19 16.5 14.5'/%3E%3C/svg%3E");
-}
+#restart.normal { background-image: url("images/zarowka.png"); }
+#restart.dead  { background-image: url("images/pzarowka.png"); }
+#restart.win   { background-image: url("images/szarowka.png"); }
 
 #board {
   display: grid;
@@ -92,7 +87,7 @@ h1 {
 
 #levels {
   display: flex;
-  justify-content: flex-start;   /* po lewej stronie pod planszą */
+  justify-content: flex-start;
   gap: 8px;
   padding: 4px;
 }
@@ -115,7 +110,6 @@ h1 {
   filter: brightness(1.1);
 }
 
-/* aktualnie wybrany poziom: podwójna obwódka */
 .level.active {
   box-shadow: 0 0 0 2px #F5F2E8, 0 0 0 4px #2b2a26;
 }
