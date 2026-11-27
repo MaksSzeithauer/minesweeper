@@ -90,6 +90,35 @@ h1 {
   gap: 2px;
 }
 
+#levels {
+  display: flex;
+  justify-content: flex-start;   /* po lewej stronie pod planszą */
+  gap: 8px;
+  padding: 4px;
+}
+
+.level {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 2px solid #5d5a50;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.level[data-level="easy"]   { background: #6f9a57; }
+.level[data-level="medium"] { background: #d9b94a; }
+.level[data-level="hard"]   { background: #c0583f; }
+
+.level:hover {
+  filter: brightness(1.1);
+}
+
+/* aktualnie wybrany poziom: podwójna obwódka */
+.level.active {
+  box-shadow: 0 0 0 2px #F5F2E8, 0 0 0 4px #2b2a26;
+}
 
 .tile {
   box-sizing: border-box;
@@ -203,150 +232,3 @@ h1 {
     justify-self: end;
   }
 }
-
-/* :root {
-  --tile-size: 30px;
-}
-
-body {
-  font-family: "Redaction 20", Arial, sans-serif;
-  background: #F5F2E8;
-  margin: 0;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-h1 {
-  position: absolute;   
-  top: 0;
-  left: 0;
-  right: 0;
-  margin: 16px 0;
-  text-align: center;
-  color : black;
-}
-
-#board {
-  display: grid;
-  gap: 2px;
-  padding: 10px;                       
-  background: var(--board-bg);          
-  border-radius: 4px;              
-  box-shadow: 0 4px 12px #5d5a50;  
-}
-
-
-.tile {
-  box-sizing: border-box;
-  width: var(--tile-size);
-  height: var(--tile-size);
-  background: #efede6;
-  border: 2px outset #5d5a50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  font-size: calc(var(--tile-size) * 0.55);
-  cursor: pointer;
-  user-select: none;
-}
-
-.tile:not(.revealed):hover {
-  background-color: #cfcec8;
-}
-
-.tile.revealed {
-  background-color: #F5F2E8;
-  border: 1px solid #5d5a50;
-  cursor: default;
-}
-
-.tile.bomb {
-  background-color:#eae7dd;
-}
-
-.tile.flag,
-.tile.mine {
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 70%;
-  background-color: #eae7dd;
-}
-
-.tile.flag { background-image: url("images\\flaga.png"); }
-.tile.mine { background-image: url("images\\bomba.png"); }
-
-#layout {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.news-column {
-  width: 240px;
-}
-
-.paper-article {
-  border-top: 3px double #5d5a50;
-  padding-top: 8px;
-  color: #2b2a26;
-  font-size: 14px;
-  line-height: 1.35;
-}
-
-.paper-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #5d5a50;
-}
-
-.paper-article h2 {
-  margin: 4px 0 8px;
-  font-size: 20px;
-  line-height: 1.1;
-}
-
-.paper-article img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: 8px;
-  filter: grayscale(1) contrast(1.1);
-}
-
-.paper-article a {
-  color: #2b2a26;
-  font-weight: bold;
-}
-
-@media (max-width: 1250px) {
-  body {
-    height: auto;
-    min-height: 100vh;
-    box-sizing: border-box;
-    padding: 70px 0 24px;
-  }
-
-  #layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    justify-items: center;
-  }
-
-  #board {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  #news-left {
-    justify-self: start;
-  }
-
-  #news-right {
-    justify-self: end;
-  }
-} */
